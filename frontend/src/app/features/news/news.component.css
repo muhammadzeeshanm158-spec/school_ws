@@ -1,0 +1,249 @@
+/* ============ News Section ============ */
+.news-section {
+  border-top: 1px solid var(--gold);
+  padding: 100px 0;
+  background: #f5f5f5;
+}
+
+/* ============ Featured Announcement ============ */
+.featured-announcement {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgb(6, 20, 46), rgb(11, 45, 107), rgb(20, 86, 160));
+  border: 1px solid rgba(198, 161, 91, 0.25);
+  color: var(--white);
+  padding: 36px 40px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 50px;
+  box-shadow: var(--shadow-strong);
+  transition: all 0.4s ease;
+}
+
+.featured-announcement:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 40px rgba(6, 20, 46, 0.35), 0 0 0 1px rgba(198, 161, 91, 0.4);
+}
+
+.badge-gold {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  color: var(--navy-deep);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.announcement-text h3 {
+  color: var(--white);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.announcement-text p {
+  color: var(--silver);
+  max-width: 420px;
+  font-size: 0.92rem;
+}
+
+/* ============ Countdown ============ */
+.countdown {
+  display: flex;
+  gap: 14px;
+}
+
+.countdown div {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(198, 161, 91, 0.4);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: center;
+  min-width: 64px;
+  transition: all 0.3s ease;
+}
+
+.countdown div:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  background: rgba(198, 161, 91, 0.12);
+}
+
+.countdown span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.countdown small {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--silver);
+}
+
+/* ============ News Grid ============ */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* ============ News Card ============ */
+.news-card {
+  background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.4s ease;
+  position: relative;
+  color: #ffffff;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 20px 40px rgba(6, 20, 46, 0.35), 0 0 0 1px rgba(198, 161, 91, 0.4);
+}
+
+.news-card:hover h3 {
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+
+.news-card:hover .news-cat {
+  background: rgba(198, 161, 91, 0.15);
+  border-color: var(--gold-light);
+}
+
+.news-card:hover .read-more {
+  color: var(--gold-light);
+  letter-spacing: 1.5px;
+}
+
+/* ===== News ki Photo - Yehi fix hai ===== */
+/* Photo ko Card ke padding se bahar nikal ke upar chipka diya */
+.news-img-wrap {
+  width: calc(100% + 52px);
+  height: 180px;
+  overflow: hidden;
+  margin: -26px -26px 16px -26px;
+  flex-shrink: 0;
+  background: #06142e;
+}
+
+.news-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.news-card:hover .news-img {
+  transform: scale(1.05);
+}
+
+.news-date {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #06142e, #0b2d6b);
+  color: var(--gold-light);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.news-date em {
+  font-style: normal;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--silver);
+}
+
+.news-cat {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+.news-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--white);
+  transition: all 0.3s ease;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.news-card p {
+  font-size: 0.86rem;
+  color: #f5f5f5;
+  margin-bottom: 14px;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.read-more {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold-deep);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: auto;
+}
+
+.read-more:hover {
+  color: var(--gold-light);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1200px) {
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-announcement {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

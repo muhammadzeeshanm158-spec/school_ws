@@ -1,0 +1,73 @@
+/* loader.component.css */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  /* ✅ Background image HTML se aa rahi hai, yahan fallback color rakha hai */
+  background-color: #06142e; 
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ✅ Dark Overlay taaki image clear aur logo prominent dikhe */
+.loader-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 20, 46, 0.85); /* 85% Dark Blue */
+  z-index: 1;
+}
+
+/* ✅ Content overlay ke upar dikhna chahiye */
+.loader-inner { 
+  position: relative;
+  z-index: 2; 
+  text-align: center; 
+}
+
+/* Logo ke peeche golden glow ke sath */
+.loader-crest {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.loader-crest img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  display: block;
+  border-radius: 100%;
+  animation: logo-spin 2.4s linear infinite;
+  /* ✅ Logo ke peeche golden shadow */
+  box-shadow: 0 0 20px rgba(198, 161, 91, 0.4); 
+}
+
+.loader-bar {
+  width: 160px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--gold);
+  animation: loadbar 1.2s ease-in-out infinite;
+}

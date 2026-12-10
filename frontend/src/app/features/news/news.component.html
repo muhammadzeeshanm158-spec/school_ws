@@ -1,0 +1,69 @@
+<!-- news.component.html -->
+
+<section class="news-section">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="section-head reveal">
+      <p class="eyebrow">Stay Informed</p>
+      <h2>News &amp; Events</h2>
+      <div class="head-rule"></div>
+    </div>
+
+    <!-- Featured Announcement + Countdown -->
+    <div class="featured-announcement reveal">
+      <div class="announcement-text">
+        <span class="badge-gold">Featured Announcement</span>
+        <h3>Annual Sports Gala &mdash; [Date]</h3>
+        <p>
+          Join us for a full day of inter-house athletics, track events and prize distribution 
+          on the main campus grounds.
+        </p>
+      </div>
+      
+      <!-- Countdown Timer -->
+      <div class="countdown" aria-label="Countdown to event">
+        <div>
+          <span>{{ countdown().days }}</span>
+          <small>Days</small>
+        </div>
+        <div>
+          <span>{{ countdown().hours }}</span>
+          <small>Hours</small>
+        </div>
+        <div>
+          <span>{{ countdown().mins }}</span>
+          <small>Mins</small>
+        </div>
+        <div>
+          <span>{{ countdown().secs }}</span>
+          <small>Secs</small>
+        </div>
+      </div>
+    </div>
+
+    
+   <!-- News Cards Grid -->
+<!-- News Cards Grid -->
+<!-- News Cards Grid -->
+<div class="news-grid">
+  @for (item of newsItems; track item.title) {
+    <article class="news-card reveal">
+      @if (item.image) {
+        <div class="news-img-wrap">
+          <img [src]="item.image" [alt]="item.title" class="news-img" (error)="onImageError($event)">
+        </div>
+      }
+      <span class="news-date">
+        {{ item.day }} <em>{{ item.month }}</em>
+      </span>
+      <span class="news-cat">{{ item.category }}</span>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.excerpt }}</p>
+      <a href="#" class="read-more">Read More &rarr;</a>
+    </article>
+  }
+</div>
+    
+  </div>
+</section>

@@ -1,0 +1,200 @@
+<!-- admissions.component.html -->
+
+<section class="admissions-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-head reveal">
+      <p class="eyebrow">Join NOGS</p>
+      <h2>Admissions</h2>
+      <div class="head-rule"></div>
+    </div>
+
+    <div class="admissions-grid">
+      <!-- Info Column -->
+      <div class="admissions-info reveal">
+        <h3>Admission Process</h3>
+        <ol class="process-list">
+          <li>Submit the online application form below</li>
+          <li>Receive an entry assessment date by email/phone</li>
+          <li>Attend the assessment and short parent interview</li>
+          <li>Receive the admission decision within 5 working days</li>
+          <li>Confirm the seat by paying the admission fee</li>
+        </ol>
+
+        <h3>Eligibility &amp; Documents</h3>
+        <ul class="doc-list">
+          <li>Birth certificate / B-Form (original + copy)</li>
+          <li>Previous school leaving certificate &amp; report card</li>
+          <li>4 passport-size photographs</li>
+          <li>Parent/Guardian CNIC copy</li>
+          <li>Vaccination record (Pre-School applicants)</li>
+        </ul>
+
+        <h3>Important Dates</h3>
+        <div class="dates-grid">
+          <div><strong>Applications Open</strong><span>[Date]</span></div>
+          <div><strong>Entry Assessments</strong><span>[Date]</span></div>
+          <div><strong>Results Announced</strong><span>[Date]</span></div>
+          <div><strong>Session Begins</strong><span>[Date]</span></div>
+        </div>
+
+        <p class="fee-note">
+          <strong>Fee Information:</strong> [Fee structure to be shared by the
+          admissions office]
+        </p>
+      </div>
+
+      <!-- Form Column -->
+      <div class="admissions-form-wrap reveal">
+        <form
+          class="app-form"
+          [formGroup]="admissionForm"
+          (ngSubmit)="onSubmit()"
+        >
+          <h3>Online Application Form</h3>
+
+          <!-- Student + Guardian Name -->
+          <div class="form-row">
+            <div
+              class="form-group"
+              [class.invalid]="isFieldInvalid('studentName')"
+            >
+              <label for="stuName">Student Name <span>*</span></label>
+              <input
+                type="text"
+                id="stuName"
+                formControlName="studentName"
+              />
+              @if (isFieldInvalid("studentName")) {
+                <span class="error-msg">{{ getFieldError("studentName") }}</span>
+              }
+            </div>
+            <div
+              class="form-group"
+              [class.invalid]="isFieldInvalid('guardianName')"
+            >
+              <label for="guardianName"
+                >Father's / Guardian's Name <span>*</span></label
+              >
+              <input
+                type="text"
+                id="guardianName"
+                formControlName="guardianName"
+              />
+              @if (isFieldInvalid("guardianName")) {
+                <span class="error-msg">{{
+                  getFieldError("guardianName")
+                }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- DOB + Gender -->
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isFieldInvalid('dob')">
+              <label for="dob">Date of Birth <span>*</span></label>
+              <input type="date" id="dob" formControlName="dob" />
+              @if (isFieldInvalid("dob")) {
+                <span class="error-msg">{{ getFieldError("dob") }}</span>
+              }
+            </div>
+            <div class="form-group" [class.invalid]="isFieldInvalid('gender')">
+              <label for="gender">Gender <span>*</span></label>
+              <select id="gender" formControlName="gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              @if (isFieldInvalid("gender")) {
+                <span class="error-msg">{{ getFieldError("gender") }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Class + Previous School -->
+          <div class="form-row">
+            <div
+              class="form-group"
+              [class.invalid]="isFieldInvalid('classFor')"
+            >
+              <label for="classFor">Class Applying For <span>*</span></label>
+              <input
+                type="text"
+                id="classFor"
+                formControlName="classFor"
+                placeholder="e.g. Grade 5, Class 8, Pre-School"
+              />
+              @if (isFieldInvalid("classFor")) {
+                <span class="error-msg">{{ getFieldError("classFor") }}</span>
+              }
+            </div>
+            <div class="form-group">
+              <label for="prevSchool">Previous School</label>
+              <input type="text" id="prevSchool" formControlName="prevSchool" />
+            </div>
+          </div>
+
+          <!-- Phone + Email -->
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isFieldInvalid('phone')">
+              <label for="phone">Parent/Guardian Phone <span>*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                formControlName="phone"
+                placeholder="03XX-XXXXXXX"
+              />
+              @if (isFieldInvalid("phone")) {
+                <span class="error-msg">{{ getFieldError("phone") }}</span>
+              }
+            </div>
+            <div class="form-group" [class.invalid]="isFieldInvalid('email')">
+              <label for="email">Email <span>*</span></label>
+              <input type="email" id="email" formControlName="email" />
+              @if (isFieldInvalid("email")) {
+                <span class="error-msg">{{ getFieldError("email") }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="form-group" [class.invalid]="isFieldInvalid('address')">
+            <label for="address">Address <span>*</span></label>
+            <input type="text" id="address" formControlName="address" />
+            @if (isFieldInvalid("address")) {
+              <span class="error-msg">{{ getFieldError("address") }}</span>
+            }
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              formControlName="message"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-gold btn-block"
+            [disabled]="isSubmitting()"
+          >
+            {{ isSubmitting() ? "Submitting..." : "Submit Application" }}
+          </button>
+
+          <!-- Success Message -->
+          @if (submitSuccess()) {
+            <p class="form-success" role="status">
+              Application submitted successfully! Our admissions office will
+              contact you shortly.
+            </p>
+          }
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

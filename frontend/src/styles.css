@@ -1,0 +1,319 @@
+/* =========================================================
+   GLOBAL STYLES — src/styles.css
+   Design tokens, reset, typography, buttons, utilities
+   ========================================================= */
+
+/* ============ Design Tokens ============ */
+:root {
+  --navy-deep: #0a1420;
+  --navy: #0f2138;
+  --royal: #1d4a80;
+  --royal-light: #2c6bb3;
+  --charcoal: #1a1d23;
+  --white: #ffffff;
+  --off-white: #f4f6f9;
+  --silver: #c7ccd4;
+  --silver-dim: #8b93a1;
+  --gold: #c6a15b;
+  --gold-light: #e3c383;
+  --gold-deep: #a5813f;
+
+  --font-display: 'Playfair Display', serif; 
+  --font-body: 'Plus Jakarta Sans', sans-serif; 
+  --font-label: 'Plus Jakarta Sans', sans-serif; 
+
+  --container-w: 1240px;
+  --radius: 10px;
+  --radius-lg: 18px;
+  --shadow-soft: 0 10px 30px rgba(10, 20, 32, 0.12);
+  --shadow-strong: 0 20px 50px rgba(10, 20, 32, 0.35);
+  --transition: 0.35s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ============ Reset ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0, #0b2d6b, #06142e);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 1rem; }
+
+/* ============ Typography ============ */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--navy-deep);
+  line-height: 1.2;
+}
+p { margin: 0; }
+
+/* ============ Container ============ */
+.container {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============ Focus Visibility ============ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ============ Utilities ============ */
+.eyebrow {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 50px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+}
+
+.head-rule {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0, #0b2d6b, #06142e);
+  margin: 16px auto 0;
+  position: relative;
+}
+
+.head-rule::before,
+.head-rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0, #0b2d6b, #06142e);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.head-rule::before { left: -14px; }
+.head-rule::after { right: -14px; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 30px;
+  border-radius: 4px;
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  color: var(--navy-deep);
+  box-shadow: 0 8px 20px rgba(198, 161, 91, 0.35);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(198, 161, 91, 0.45);
+}
+
+.btn-outline {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--white);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 9px 20px;
+  font-size: 0.72rem;
+}
+
+.btn-block { width: 100%; }
+
+/* ============ Form Classes (Global — dono forms use karte hain) ============ */
+.app-form h3 {
+  margin-bottom: 24px;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--silver);
+}
+
+.form-group label span { color: #e74c3c; }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  transition: var(--transition);
+  background: #ffffff;
+  color: #06142e;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.form-group.invalid input,
+.form-group.invalid select,
+.form-group.invalid textarea {
+  border-color: #e74c3c;
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  color: #e74c3c;
+  min-height: 14px;
+}
+
+.form-success {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(30, 122, 69, 0.2);
+  border: 1px solid rgba(30, 122, 69, 0.4);
+  color: #4ade80;
+  font-size: 0.9rem;
+  text-align: center;
+  animation: fadein .5s ease;
+}
+
+/* Form labels — gold color */
+.form-group label {
+  color: var(--gold);
+}
+
+/* ============ Reveal Animation (Global — directive use karegi) ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Temporary: reveal content visible (directive banne tak) */
+/* TODO: Remove after reveal directive is ready */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* ============ Keyframes (Global) ============ */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loadbar {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(150%); }
+  100% { transform: translateX(150%); }
+}
+
+@keyframes driftbg {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.06) translate(-1%, -1%); }
+}
+
+@keyframes scrolldown {
+  0%   { opacity: 0; transform: scaleY(0.4); }
+  50%  { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1); }
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ Responsive — Global Only ============ */
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+}

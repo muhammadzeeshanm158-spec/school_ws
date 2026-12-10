@@ -1,0 +1,144 @@
+<!-- contact.component.html -->
+
+<section class="contact-section">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="section-head reveal">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Contact Us</h2>
+      <div class="head-rule"></div>
+    </div>
+
+    <div class="contact-grid">
+      
+      <!-- Info Column -->
+      <div class="contact-info reveal">
+        
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <div>
+            <strong>Address</strong>
+            <p>X3JJ+Q43, Sector 11-F, Sector 11 F North Karachi, Karachi, Pakistan</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <strong>Phone</strong>
+            <p>03131047010</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">✉</span>
+          <div>
+            <strong>Email</strong>
+          <p>info&#64;newoxford.edu.pk</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">🕑</span>
+          <div>
+            <strong>Office Hours</strong>
+            <p>Mon–Sat, 8:00 AM – 3:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Google Map -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3616.1481525642533!2d67.06558237604928!3d24.9950791402283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb340e4f35bcfa7%3A0x6b306b9eb4715ec2!2sSector%2011-F%20Sector%2011%20F%20North%20Karachi%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+          title="School location on Google Maps"
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+        <!-- Social -->
+        <div class="social-row">
+          <a 
+            href="https://www.facebook.com/newoxfordgrammarschoolmaincampus" 
+            aria-label="Facebook" 
+            class="social-icon" 
+            target="_blank" 
+            rel="noopener noreferrer">f</a>
+        </div>
+
+        <!-- WhatsApp -->
+        <a 
+          href="https://wa.me/923131047010" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="whatsapp-btn">💬 Chat on WhatsApp</a>
+          
+      </div>
+
+      <!-- Form Column -->
+      <div class="contact-form-wrap reveal">
+        <form class="app-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <h3>Send a Message</h3>
+
+          <!-- Name -->
+          <div class="form-group" [class.invalid]="isFieldInvalid('name')">
+            <label for="cName">Name <span>*</span></label>
+            <input type="text" id="cName" formControlName="name" placeholder="Enter Full Name">
+            @if (isFieldInvalid('name')) {
+              <span class="error-msg">{{ getFieldError('name') }}</span>
+            }
+          </div>
+
+          <!-- Email + Phone -->
+          <div class="form-row">
+            <div class="form-group" [class.invalid]="isFieldInvalid('email')">
+              <label for="cEmail">Email <span>*</span></label>
+              <input type="email" id="cEmail" formControlName="email" placeholder="Enter Your Email Address">
+              @if (isFieldInvalid('email')) {
+                <span class="error-msg">{{ getFieldError('email') }}</span>
+              }
+            </div>
+            <div class="form-group" [class.invalid]="isFieldInvalid('phone')">
+              <label for="cPhone">Phone <span>*</span></label>
+              <input type="tel" id="cPhone" formControlName="phone" placeholder="Enter Your Phone Number">
+              @if (isFieldInvalid('phone')) {
+                <span class="error-msg">{{ getFieldError('phone') }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group" [class.invalid]="isFieldInvalid('subject')">
+            <label for="cSubject">Subject <span>*</span></label>
+            <input type="text" id="cSubject" formControlName="subject" placeholder="Enter Subject">
+            @if (isFieldInvalid('subject')) {
+              <span class="error-msg">{{ getFieldError('subject') }}</span>
+            }
+          </div>
+
+          <!-- Message -->
+          <div class="form-group" [class.invalid]="isFieldInvalid('message')">
+            <label for="cMessage">Message <span>*</span></label>
+            <textarea id="cMessage" formControlName="message" rows="4" placeholder="Write Your Message Here..."></textarea>
+            @if (isFieldInvalid('message')) {
+              <span class="error-msg">{{ getFieldError('message') }}</span>
+            }
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-gold btn-block" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Sending...' : 'Send Message' }}
+          </button>
+
+          <!-- Success -->
+          @if (submitSuccess()) {
+            <p class="form-success" role="status">
+              Message sent successfully! We'll get back to you soon.
+            </p>
+          }
+          
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</section>

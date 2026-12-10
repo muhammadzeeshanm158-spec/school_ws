@@ -1,0 +1,29 @@
+<!-- ============ LOADER ============ -->
+@if (loading()) {
+  <app-loader />
+}
+
+<!-- ============ SCROLL PROGRESS BAR - Admin pe mat dikhao ============ -->
+@if (!hideLayout()) {
+  <app-scroll-progress />
+}
+
+<!-- ============ NAVBAR (Fixed) - Admin pe mat dikhao ============ -->
+@if (!hideLayout()) {
+  <app-navbar />
+}
+
+<!-- ============ MAIN CONTENT (Router Outlet) ============ -->
+<main>
+  <router-outlet />
+</main>
+
+<!-- ============ FOOTER - Admin pe mat dikhao ============ -->
+@if (!hideLayout()) {
+  <app-footer />
+}
+
+<!-- ============ BACK TO TOP BUTTON - Admin pe mat dikhao ============ -->
+@if (!hideLayout()) {
+  <app-back-to-top />
+}

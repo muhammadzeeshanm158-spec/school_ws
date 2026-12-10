@@ -1,0 +1,142 @@
+<!-- home.component.html -->
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true" style="background-image: url('images/school-Banner.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="hero-stripes"></div>
+    <div class="hero-glow"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content reveal">
+      <img src="images/logo.png" alt="School crest" class="hero-logo">
+      <p class="eyebrow">Est. Discipline &middot; Est. Distinction</p>
+      <h1>NEW OXFORD<br><span>GRAMMAR SCHOOL</span></h1>
+      <p class="hero-tagline">
+        Forming sharp minds and steady character — where scholarship meets discipline, 
+        and every student is prepared to lead.
+      </p>
+      <div class="hero-cta">
+        <a routerLink="/admissions" class="btn btn-gold">Apply for Admission</a>
+        <a routerLink="/about" class="btn btn-gold">Explore School</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span></span>Scroll</div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section reveal">
+  <div class="container stats-grid">
+    <div class="stat-card">
+      <span class="stat-num" [appCountUp]="28">0</span><span class="stat-suffix">+</span>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" [appCountUp]="2400">0</span><span class="stat-suffix">+</span>
+      <p>Students Enrolled</p>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" [appCountUp]="140">0</span><span class="stat-suffix">+</span>
+      <p>Qualified Teachers</p>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" [appCountUp]="9600">0</span><span class="stat-suffix">+</span>
+      <p>Successful Graduates</p>
+    </div>
+  </div>
+</section>  
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The NOGS Standard</p>
+      <h2>Why Families Choose Us</h2>
+      <div class="head-rule"></div>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><path d="M24 4l18 8v12c0 12-8 20-18 20S6 36 6 24V12z" fill="none" stroke="currentColor" stroke-width="2" /><path d="M17 24l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <h3>Quality Education</h3>
+        <p>A rigorous, internationally benchmarked curriculum that builds mastery, not memorisation.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8 42c0-9 7-15 16-15s16 6 16 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </div>
+        <h3>Experienced Teachers</h3>
+        <p>Faculty selected for subject mastery and a genuine commitment to mentoring young minds.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2" /><path d="M6 16h36M14 34v6M34 34v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </div>
+        <h3>Modern Learning</h3>
+        <p>Smart classrooms, science labs and digital resources that keep pace with a changing world.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><path d="M24 4l6 12 13 2-9.5 9 2 13L24 34l-11.5 6 2-13L5 18l13-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+        </div>
+        <h3>Character Building</h3>
+        <p>Discipline, integrity and resilience woven into daily school life, not left to chance.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2" /><path d="M24 14v10l7 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </div>
+        <h3>Extracurricular Activities</h3>
+        <p>Sports, debate, arts and clubs that turn free time into growth time.</p>
+      </article>
+      <article class="why-card reveal">
+        <div class="why-icon">
+          <svg viewBox="0 0 48 48"><path d="M24 5l16 6v11c0 10.5-7 17.5-16 21-9-3.5-16-10.5-16-21V11z" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+        </div>
+        <h3>Safe Environment</h3>
+        <p>Secure campuses, monitored access and a culture of care that parents can rely on.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT / ACADEMICS / FACULTY - DIRECT, KOI BUTTON NAHI ============ -->
+<app-about></app-about>
+<app-academics></app-academics>
+<app-faculty></app-faculty>
+
+
+<!-- ============ GALLERY + NEWS - EK HI BUTTON SE KHULENGE ============ -->
+<div class="slider-content" *ngIf="expandedSections['more']">
+  <app-gallery></app-gallery>
+  <app-news></app-news>
+</div>
+<!-- ============ EK HI READ MORE BUTTON - CENTER ME ============ -->
+<div class="home-readmore-center">
+  <button (click)="toggleSection('more')" class="btn-gold-big">
+    {{ expandedSections['more'] ? 'READ LESS' : 'READ MORE' }}
+    <span class="arrow" [class.rotated]="expandedSections['more']">&#9660;</span>
+  </button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

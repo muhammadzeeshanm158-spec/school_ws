@@ -1,0 +1,121 @@
+<section class="gallery-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Campus Life</p>
+      <h2>Gallery</h2>
+      <div class="head-rule"></div>
+    </div>
+
+    <div class="gallery-filters reveal">
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'all'"
+        (click)="setFilter('all')"
+      >
+        All
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'campus'"
+        (click)="setFilter('campus')"
+      >
+        Campus
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'classrooms'"
+        (click)="setFilter('classrooms')"
+      >
+        Classrooms
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'events'"
+        (click)="setFilter('events')"
+      >
+        Events
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'sports'"
+        (click)="setFilter('sports')"
+      >
+        Sports
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'activities'"
+        (click)="setFilter('activities')"
+      >
+        Activities
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="activeFilter() === 'students'"
+        (click)="setFilter('students')"
+      >
+        Students
+      </button>
+    </div>
+
+    <div class="gallery-grid">
+      @for (item of filteredGallery(); track item.id) {
+        <div
+          class="gallery-item"
+          (click)="openLightbox(item.id)"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="openLightbox(item.id)"
+          (keydown.space)="openLightbox(item.id); $event.preventDefault()"
+          [attr.aria-label]="'View ' + item.label"
+        >
+          <img [src]="getImage(item)" [alt]="item.label" class="gallery-img" />
+          <div class="gallery-tile-inner">{{ item.label }}</div>
+          <span class="gallery-overlay">{{ item.cat }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+@if (lightboxIndex() !== null) {
+  <div class="lightbox open" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <div class="lightbox-image">
+        @if (currentItem()) {
+          <img
+            [src]="getImage(currentItem()!)"
+            [alt]="currentItem()!.label"
+            style="
+              width: 100%;
+              max-height: 70vh;
+              object-fit: cover;
+              border-radius: 10px;
+            "
+          />
+        }
+        <div style="margin-top: 10px">{{ currentItem()?.label }}</div>
+      </div>
+      <p class="lightbox-caption">
+        {{ currentItem()?.label }} — {{ currentItem()?.cat }}
+      </p>
+    </div>
+    <button class="lightbox-close" (click)="closeLightbox()" aria-label="Close">
+      &times;
+    </button>
+    <button
+      class="lightbox-nav lightbox-prev"
+      (click)="stepLightbox(-1); $event.stopPropagation()"
+      aria-label="Previous"
+    >
+      &#10094;
+    </button>
+    <button
+      class="lightbox-nav lightbox-next"
+      (click)="stepLightbox(1); $event.stopPropagation()"
+      aria-label="Next"
+    >
+      &#10095;
+    </button>
+  </div>
+}

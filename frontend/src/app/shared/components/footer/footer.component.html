@@ -1,0 +1,81 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <img src="images/logo.png" alt="New Oxford Grammar School crest" class="footer-logo">
+      <h4>New Oxford Grammar School</h4>
+      <p>Forming disciplined, capable and principled young people since 1997.</p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/academics">Academics</a></li>
+        <li><a routerLink="/faculty">Faculty</a></li>
+        <li><a routerLink="/admissions">Admissions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Important Links -->
+    <div class="footer-col">
+      <h5>Important Links</h5>
+      <ul>
+        <li><a routerLink="/gallery">Gallery</a></li>
+        <li><a routerLink="/news">News &amp; Events</a></li>
+        <li><a routerLink="/contact">Contact Us</a></li>
+        <li><span class="disabled-link">Student Portal</span></li>
+        <li><span class="disabled-link">Fee Voucher</span></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Contact -->
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul class="footer-contact">
+        <li>Sector 11-F, North Karachi, Pakistan</li>
+        <li>03131047010</li>
+        <li>info&#64;newoxford.edu.pk</li>
+      </ul>
+      <div class="social-row">
+        <a 
+          href="https://www.facebook.com/newoxfordgrammarschoolmaincampus" 
+          aria-label="Facebook" 
+          class="social-icon" 
+          target="_blank" 
+          rel="noopener noreferrer">f</a>
+      </div>
+    </div>
+
+    <!-- Column 5: Newsletter -->
+    <div class="footer-col">
+      <h5>Newsletter</h5>
+      <p>Get admission updates and school news in your inbox.</p>
+      
+      <form class="newsletter-form" #newsletterForm="ngForm" (ngSubmit)="onNewsletterSubmit(newsletterForm)">
+        <input 
+          type="email" 
+          name="email"
+          ngModel
+          placeholder="Your email address" 
+          required
+          email
+          aria-label="Email for newsletter">
+        <button type="submit" aria-label="Subscribe">&rarr;</button>
+      </form>
+      
+      @if (newsletterSuccess()) {
+        <p class="newsletter-success">Subscribed! Thank you.</p>
+      }
+    </div>
+    
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} New Oxford Grammar School. All Rights Reserved.</p>
+  </div>
+</footer>

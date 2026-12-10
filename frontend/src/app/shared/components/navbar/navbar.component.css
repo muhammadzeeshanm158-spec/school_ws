@@ -1,0 +1,167 @@
+/* navbar.component.css */
+
+/* ============ Header ============ */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0, #0b2d6b, #06142e);
+  transition: background .4s ease, box-shadow .4s ease, padding .3s ease;
+}
+
+.site-header.scrolled {
+  background: linear-gradient(135deg, rgba(6, 20, 46, 0.94), rgba(11, 45, 107, 0.94), rgba(20, 86, 160, 0.94), rgba(11, 45, 107, 0.94), rgba(6, 20, 46, 0.94));
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.5);
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+
+.brand-text strong {
+  font-family: var(--font-display);
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-text em {
+  font-family: var(--font-label);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.62rem;
+  color: var(--gold);
+}
+
+/* Main Nav */
+.main-nav ul { display: flex; gap: 28px; }
+
+.nav-link {
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--silver);
+  position: relative;
+  padding: 6px 0;
+  transition: color .3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active { color: var(--white); }
+
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+
+/* Header Actions */
+.header-actions { display: flex; align-items: center; gap: 16px; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) { opacity: 0; }
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 992px) {
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    /* ✅ Width aur kam kar di hai (Screen ka 40% ya max 200px) */
+    width: min(40%, 200px); 
+    background: linear-gradient(135deg, #06142e, #0b2d6b, #1456a0, #0b2d6b, #06142e);
+    transform: translateX(100%);
+    transition: transform .4s ease;
+    padding: 80px 15px 30px;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .main-nav.open { transform: translateX(0); }
+
+  .main-nav ul { flex-direction: column; gap: 22px; }
+
+  /* ✅ Mobile menu links ka font thoda chhota kiya taaki naye size mein fit ho */
+  .nav-link { font-size: 0.75rem; }
+
+  /* ✅ Default state (Bina hover ke saaf) */
+  .hamburger { 
+    display: flex; 
+    padding: 8px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    transition: all 0.3s ease;
+  }
+
+  /* ✅ Jab mouse le kar jaye (Hover) tab hi Golden Circle aur Glow aaye */
+  .hamburger:hover {
+    background: rgba(198, 161, 91, 0.15);
+    box-shadow: 0 0 15px rgba(198, 161, 91, 0.6);
+  }
+
+  /* ✅ Jab menu open ho (X ban jaye) tab bhi glow rahe */
+  .hamburger.open {
+    background: rgba(198, 161, 91, 0.1);
+    box-shadow: 0 0 20px rgba(198, 161, 91, 0.8);
+  }
+}
+
+@media (max-width: 600px) {
+  .header-actions .btn-sm { display: none; }
+}

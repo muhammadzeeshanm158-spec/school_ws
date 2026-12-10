@@ -1,0 +1,15 @@
+<!-- back-to-top.component.html -->
+
+<!--
+  Back to top button
+  - Fixed bottom-right corner
+  - `[class.show]` se visibility control (signal)
+  - Click pe smooth scroll to top
+-->
+<button 
+  class="back-to-top" 
+  [class.show]="show()" 
+  (click)="scrollToTop()" 
+  aria-label="Back to top">
+  &uarr;
+</button>

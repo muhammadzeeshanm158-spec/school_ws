@@ -1,0 +1,258 @@
+/* gallery.component.css */
+
+/* ============ Gallery Section ============ */
+.gallery-section {
+  border-top: 1px solid var(--gold);
+  background-color: #f5f5f5;
+  padding: 100px 0;
+}
+
+/* ============ Filter Buttons ============ */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 44px;
+}
+
+.filter-btn {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1.5px solid var(--gold-light);
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--gold-light);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #0b2d6b, #1456a0);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+/* ============ Gallery Grid ============ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* ============ Gallery Item ============ */
+.gallery-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgb(6, 20, 46), rgb(11, 45, 107), rgb(20, 86, 160));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--transition);
+}
+
+/* ===== IMAGE - Ye naya add kiya hai ===== */
+.gallery-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.gallery-tile-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--silver);
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+  padding: 20px;
+  text-align: center;
+  z-index: 2;
+  /* Photo ke upar text saaf dikhe is liye halka dark */
+  background: linear-gradient(180deg, rgba(6, 20, 46, 0.15), rgba(6, 20, 46, 0.65));
+}
+
+.gallery-overlay {
+  position: absolute;
+  left: 14px;
+  bottom: -30px;
+  z-index: 3;
+  color: var(--white);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+/* Hover overlay gradient */
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(6, 20, 46, 0.85));
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+  bottom: 14px;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.05);
+  transition: var(--transition);
+}
+
+/* ============ Lightbox ============ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 20, 46, 0.95);
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content {
+  max-width: 640px;
+  width: 90%;
+  text-align: center;
+}
+
+.lightbox-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  background: linear-gradient(150deg, #0b2d6b, #06142e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--silver-dim);
+  font-family: var(--font-label);
+  letter-spacing: 1px;
+  font-size: 1.1rem;
+  padding: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ===== Lightbox ki image - Ye naya add kiya hai ===== */
+.lightbox-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-caption {
+  color: var(--silver);
+  margin-top: 16px;
+  font-family: var(--font-label);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lightbox-close:hover {
+  color: var(--gold);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--white);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.lightbox-nav:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 1200px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+  }
+}

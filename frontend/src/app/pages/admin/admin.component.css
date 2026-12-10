@@ -1,0 +1,570 @@
+.admin-section {
+  background: #0a1628;
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #fff;
+}
+.container {
+  max-width: 1350px;
+  margin: 0 auto;
+}
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.eyebrow {
+  color: #c9a227;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin: 0;
+}
+.admin-section h2 {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  margin: 8px 0 0 0;
+}
+.head-rule {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  margin: 14px 0;
+}
+.counts {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== LOGOUT BUTTON + HOVER EFFECT ===== */
+.btn-logout {
+  background: transparent;
+  border: 1px solid #c9a227;
+  color: #c9a227;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+.btn-logout:hover {
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  color: #0a1628;
+  border-color: #d4af37;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+}
+.btn-logout:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.tabs button {
+  background: transparent;
+  border: 1px solid #c9a227;
+  color: #c9a227;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.tabs button:hover {
+  background: rgba(201, 162, 39, 0.15);
+  transform: translateY(-1px);
+}
+.tabs button.active {
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  color: #0a1628;
+  font-weight: 600;
+}
+.search-box {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.6);
+  background: #0e1e3a;
+  color: #fff;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  outline: none;
+}
+.search-box:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+/* ============ TABLE - NO SCROLLBAR ============ */
+.table-wrap {
+  overflow-x: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: 14px;
+  background: #0e1e3a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 0;
+  table-layout: auto;
+}
+.admin-table th {
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  color: #0a1628;
+  padding: 12px 10px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+.admin-table th:first-child {
+  border-top-left-radius: 14px;
+}
+.admin-table th:last-child {
+  border-top-right-radius: 14px;
+  text-align: center;
+}
+.admin-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  vertical-align: top;
+  word-break: break-word;
+}
+.admin-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+.admin-table tbody tr:hover {
+  background: rgba(212, 175, 55, 0.08);
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.admin-table td:nth-child(2) {
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.admin-table td:nth-child(3),
+.admin-table td:nth-child(4) {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.75);
+}
+.msg-cell {
+  max-width: 220px;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* News / Gallery ki choti photo */
+.thumb-img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  display: block;
+}
+
+/* ============ ACTION ICON BUTTONS - FIXED ============ */
+.action-cell {
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle !important;
+  min-width: 90px;
+}
+.action-btns {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.icon-btn lucide-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+.btn-edit {
+  background: rgba(201, 162, 39, 0.15);
+  color: #d4af37;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+}
+.btn-edit:hover {
+  background: #c9a227;
+  color: #0a1628;
+}
+.btn-delete {
+  background: rgba(192, 57, 43, 0.15);
+  color: #ff6b5e;
+  border: 1px solid rgba(192, 57, 43, 0.5);
+}
+.btn-delete:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* ============ EDIT CARD / ADD FORM ============ */
+.edit-card {
+  background: #0e1e3a;
+  border: 1px solid #c9a227;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.edit-card h3 {
+  color: #c9a227;
+  margin-top: 0;
+}
+.edit-card input,
+.edit-card textarea,
+.edit-card select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0a1628;
+  color: #fff;
+  box-sizing: border-box;
+}
+.edit-card input[type="file"] {
+  background: #fff;
+  color: #0a1628;
+  padding: 10px;
+  cursor: pointer;
+}
+.edit-card input[type="date"] {
+  color-scheme: dark;
+}
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+.btn-save {
+  background: #c9a227;
+  color: #0a1628;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+.btn-save:hover {
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+}
+.btn-save lucide-icon {
+  display: flex;
+  align-items: center;
+}
+.btn-cancel {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== FEES CARD - NAYA ===== */
+.fees-card {
+  border-color: #d4af37 !important;
+  background: linear-gradient(135deg, #0e1e3a, #0a1628);
+}
+.fees-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.fees-grid p {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  word-break: break-word;
+}
+.fees-grid strong {
+  color: #d4af37;
+}
+
+/* ===== FEES CALCULATION + PRINT - NAYA ===== */
+.fees-calc-box {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px dashed rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.05);
+}
+.fees-calc-box h4 {
+  color: #d4af37;
+  margin: 0 0 12px 0;
+}
+.fees-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.fees-input-row label {
+  min-width: 150px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.fees-input-row input {
+  flex: 1;
+}
+.fees-result {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.fees-result p {
+  margin: 0;
+  font-size: 15px;
+}
+.pending-text {
+  color: #ff6b6b !important;
+}
+.paid-full {
+  color: #2ecc71;
+  font-weight: 700;
+  margin: 10px 0 0 0;
+}
+.pending-warn {
+  color: #ff9f43;
+  font-weight: 700;
+  margin: 10px 0 0 0;
+}
+.btn-print {
+  background: #fff !important;
+  color: #0a1628 !important;
+}
+.fees-print-header {
+  text-align: center;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.fees-print-header h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.fees-print-header p {
+  margin: 4px 0 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+/* ===== PRINT ME SIRF CARD DIKHEGA ===== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #fees-card-print,
+  #fees-card-print * {
+    visibility: visible;
+  }
+  #fees-card-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+    border: 2px solid #000;
+    padding: 20px;
+  }
+  #fees-card-print h3,
+  #fees-card-print h4,
+  #fees-card-print p,
+  #fees-card-print strong,
+  #fees-card-print label {
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .fees-input-row {
+    display: none !important;
+  }
+}
+
+/* ================= RESPONSIVE - ADMIN ================= */
+
+/* Tablet - 1024px */
+@media (max-width: 1024px) {
+  .admin-section {
+    padding: 30px 16px;
+  }
+  .admin-section h2 {
+    font-size: 28px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .admin-table {
+    min-width: 700px;
+  }
+  .msg-cell {
+    max-width: 180px;
+  }
+}
+
+/* Mobile - 768px */
+@media (max-width: 768px) {
+  .admin-section {
+    padding: 24px 12px;
+  }
+  .admin-header {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .admin-section h2 {
+    font-size: 24px;
+  }
+  .btn-logout {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+  .counts {
+    font-size: 13px;
+    line-height: 1.6;
+    word-break: break-word;
+  }
+  .tabs {
+    gap: 8px;
+  }
+  .tabs button {
+    flex: 1 1 calc(50% - 8px);
+    padding: 11px 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .search-box {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+  }
+  .admin-table {
+    min-width: 650px;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .thumb-img {
+    width: 64px;
+    height: 48px;
+  }
+  .edit-card {
+    padding: 16px 14px;
+  }
+  .edit-actions {
+    flex-direction: column;
+  }
+  .edit-actions .btn-save,
+  .edit-actions .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+  .fees-input-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fees-input-row label {
+    min-width: 0;
+  }
+}
+
+/* Chota Mobile - 480px */
+@media (max-width: 480px) {
+  .admin-section {
+    padding: 20px 10px;
+  }
+  .admin-section h2 {
+    font-size: 22px;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .tabs button {
+    flex: 1 1 100%;
+    padding: 12px;
+  }
+  .admin-table {
+    min-width: 600px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+  .edit-card input,
+  .edit-card textarea,
+  .edit-card select {
+    font-size: 14px;
+    padding: 12px 10px;
+  }
+}
+
+/* Fees Card - Mobile */
+@media (max-width: 600px) {
+  .fees-grid {
+    grid-template-columns: 1fr;
+  }
+}

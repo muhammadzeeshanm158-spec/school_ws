@@ -1,0 +1,197 @@
+<section class="admin-section">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <p class="eyebrow">Join NOGS</p>
+        <h2>Admin Panel</h2>
+        <div class="head-rule"></div>
+      </div>
+      <button class="btn-logout" (click)="logout()">
+        <lucide-icon [img]="LogOut" [size]="16"></lucide-icon>
+        Logout
+      </button>
+    </div>
+
+    <p class="counts">
+      Total Contacts: {{ contacts.length }} | Total Admissions:
+      {{ admissions.length }} | Total News: {{ newsList.length }} | Total
+      Gallery: {{ galleryList.length }}
+    </p>
+
+    <div class="tabs">
+      <button (click)="switchTab('contacts')" [class.active]="activeTab() === 'contacts'">Contact Messages ({{ contacts.length }})</button>
+      <button (click)="switchTab('admissions')" [class.active]="activeTab() === 'admissions'">Admission Forms ({{ admissions.length }})</button>
+      <button (click)="switchTab('news')" [class.active]="activeTab() === 'news'">News ({{ newsList.length }})</button>
+      <button (click)="switchTab('gallery')" [class.active]="activeTab() === 'gallery'">Gallery ({{ galleryList.length }})</button>
+      <button (click)="switchTab('fees')" [class.active]="activeTab() === 'fees'">Fees / GR Search</button>
+    </div>
+
+    <input type="text" placeholder="Search by name, email, phone..." [ngModel]="searchText()" (ngModelChange)="searchText.set($event)" class="search-box" />
+
+    @if (activeTab() === "contacts") {
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (c of filteredContacts; track c.id) {
+            <tr><td>{{ c.id }}</td><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.subject }}</td><td class="msg-cell">{{ c.message }}</td><td>{{ c.created_at | date: "short" }}</td>
+            <td class="action-cell"><div class="action-btns">
+              <button class="icon-btn btn-edit" (click)="editContact(c)"><lucide-icon [img]="Pencil" [size]="16"></lucide-icon></button>
+              <button class="icon-btn btn-delete" (click)="deleteContact(c.id)"><lucide-icon [img]="Trash2" [size]="16"></lucide-icon></button>
+            </div></td></tr>
+          }
+        </tbody>
+      </table></div>
+    }
+
+    @if (activeTab() === "admissions") {
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>ID</th><th>GR No.</th><th>Student</th><th>Guardian</th><th>Class</th><th>Phone</th><th>Email</th><th>DOB</th><th>Address</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (a of filteredAdmissions; track a.id) {
+            <tr><td>{{ a.id }}</td><td>{{ a.gr_number || '-' }}</td><td>{{ a.studentName }}</td><td>{{ a.guardianName }}</td><td>{{ a.classFor }}</td><td>{{ a.phone }}</td><td>{{ a.email }}</td><td>{{ a.dob | date }}</td><td class="msg-cell">{{ a.address }}</td><td>{{ a.created_at | date: "short" }}</td>
+            <td class="action-cell"><div class="action-btns">
+              <button class="icon-btn btn-edit" (click)="editAdmission(a)"><lucide-icon [img]="Pencil" [size]="16"></lucide-icon></button>
+              <button class="icon-btn btn-delete" (click)="deleteAdmission(a.id)"><lucide-icon [img]="Trash2" [size]="16"></lucide-icon></button>
+            </div></td></tr>
+          }
+        </tbody>
+      </table></div>
+    }
+
+    @if (activeTab() === "news") {
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 16px">
+        <button class="btn-save" (click)="showNewsForm.set(!showNewsForm())">
+          @if (showNewsForm()) { <lucide-icon [img]="X" [size]="16"></lucide-icon> Close Form } @else { <lucide-icon [img]="Plus" [size]="16"></lucide-icon> Add News }
+        </button>
+      </div>
+      @if (showNewsForm()) {
+        <div class="edit-card"><h3>Add New News</h3>
+          <input [(ngModel)]="newNews.title" placeholder="News Title" />
+          <input type="date" [(ngModel)]="newNews.news_date" />
+          <textarea [(ngModel)]="newNews.description" placeholder="News Description..." rows="3"></textarea>
+          <input type="file" (change)="onNewsImage($event)" accept="image/*" />
+          <div class="edit-actions" style="margin-top: 10px"><button class="btn-save" (click)="addNews()">Save News</button><button class="btn-cancel" (click)="showNewsForm.set(false)">Cancel</button></div>
+        </div>
+      }
+      @if (editingNews) {
+        <div class="edit-card"><h3>Edit News - ID: {{ editingNews.id }}</h3>
+          <input [(ngModel)]="editingNews.title" placeholder="News Title" />
+          <input type="date" [(ngModel)]="editingNews.news_date" />
+          <textarea [(ngModel)]="editingNews.description" placeholder="News Description..." rows="3"></textarea>
+          <input type="file" (change)="onEditNewsImage($event)" accept="image/*" />
+          <div class="edit-actions" style="margin-top: 10px"><button class="btn-save" (click)="saveNewsEdit()">Update News</button><button class="btn-cancel" (click)="cancelNewsEdit()">Cancel</button></div>
+        </div>
+      }
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>ID</th><th>Image</th><th>Title</th><th>Date</th><th>Description</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (n of filteredNews; track n.id) {
+            <tr><td>{{ n.id }}</td><td>@if (n.image) { <img [src]="getImageUrl(n.image)" class="thumb-img" /> } @else { <span>No Image</span> }</td><td><strong>{{ n.title }}</strong></td><td>{{ n.news_date | date }}</td><td class="msg-cell">{{ n.description }}</td>
+            <td class="action-cell"><div class="action-btns">
+              <button class="icon-btn btn-edit" (click)="editNews(n)"><lucide-icon [img]="Pencil" [size]="16"></lucide-icon></button>
+              <button class="icon-btn btn-delete" (click)="deleteNews(n.id)"><lucide-icon [img]="Trash2" [size]="16"></lucide-icon></button>
+            </div></td></tr>
+          }
+        </tbody>
+      </table></div>
+    }
+
+    @if (activeTab() === "gallery") {
+      <div style="display: flex; justify-content: flex-end; margin-bottom: 16px">
+        <button class="btn-save" (click)="showGalleryForm.set(!showGalleryForm())">
+          @if (showGalleryForm()) { <lucide-icon [img]="X" [size]="16"></lucide-icon> Close Form } @else { <lucide-icon [img]="Plus" [size]="16"></lucide-icon> Add Photo }
+        </button>
+      </div>
+      @if (showGalleryForm()) {
+        <div class="edit-card"><h3>Add New Photo</h3>
+          <input [(ngModel)]="newGallery.title" placeholder="Photo Title" />
+          <select [(ngModel)]="newGallery.category" style="width: 100%; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+            <option value="" disabled>Select Category</option>
+            @for (cat of galleryCategories; track cat) { <option [value]="cat">{{ cat }}</option> }
+          </select>
+          <input type="file" (change)="onGalleryImage($event)" accept="image/*" />
+          <div class="edit-actions" style="margin-top: 10px"><button class="btn-save" (click)="addGallery()">Save Photo</button><button class="btn-cancel" (click)="showGalleryForm.set(false)">Cancel</button></div>
+        </div>
+      }
+      @if (editingGallery) {
+        <div class="edit-card"><h3>Edit Photo - ID: {{ editingGallery.id }}</h3>
+          <input [(ngModel)]="editingGallery.title" placeholder="Photo Title" />
+          <select [(ngModel)]="editingGallery.category" style="width: 100%; padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+            <option value="" disabled>Select Category</option>
+            @for (cat of galleryCategories; track cat) { <option [value]="cat">{{ cat }}</option> }
+          </select>
+          <input type="file" (change)="onEditGalleryImage($event)" accept="image/*" />
+          <div class="edit-actions" style="margin-top: 10px"><button class="btn-save" (click)="saveGalleryEdit()">Update Photo</button><button class="btn-cancel" (click)="cancelGalleryEdit()">Cancel</button></div>
+        </div>
+      }
+      <div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>ID</th><th>Image</th><th>Title</th><th>Category</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          @for (g of filteredGallery; track g.id) {
+            <tr><td>{{ g.id }}</td><td>@if (g.image) { <img [src]="getImageUrl(g.image)" class="thumb-img" /> } @else { <span>No Image</span> }</td><td><strong>{{ g.title }}</strong></td><td>{{ g.category }}</td><td>{{ g.created_at | date: "short" }}</td>
+            <td class="action-cell"><div class="action-btns">
+              <button class="icon-btn btn-edit" (click)="editGallery(g)"><lucide-icon [img]="Pencil" [size]="16"></lucide-icon></button>
+              <button class="icon-btn btn-delete" (click)="deleteGallery(g.id)"><lucide-icon [img]="Trash2" [size]="16"></lucide-icon></button>
+            </div></td></tr>
+          }
+        </tbody>
+      </table></div>
+    }
+
+    @if (activeTab() === "fees") {
+      <div class="edit-card no-print">
+        <h3>Student Fees Card - GR Number Se Search</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <input [(ngModel)]="grSearch" placeholder="GR Number likho - jaise GR-001" style="flex: 1;" />
+          <button class="btn-save" (click)="searchByGr()">Search</button>
+          <button class="btn-cancel" (click)="clearGrSearch()">Clear</button>
+        </div>
+        @if (grError) { <p style="color: #ff6b6b; margin-top: 10px;">{{ grError }}</p> }
+      </div>
+      @if (searchedStudent) {
+        <div class="edit-card fees-card" id="fees-card-print">
+          <div class="fees-print-header"><h3>NOGS - Fees Card</h3><p>New Oasis Grammar School</p></div>
+          <div class="fees-grid">
+            <p><strong>GR Number:</strong> {{ searchedStudent.gr_number }}</p>
+            <p><strong>Student:</strong> {{ searchedStudent.studentName }}</p>
+            <p><strong>Guardian:</strong> {{ searchedStudent.guardianName }}</p>
+            <p><strong>Class:</strong> {{ searchedStudent.classFor }}</p>
+            <p><strong>Gender:</strong> {{ searchedStudent.gender }}</p>
+            <p><strong>DOB:</strong> {{ searchedStudent.dob | date }}</p>
+            <p><strong>Phone:</strong> {{ searchedStudent.phone }}</p>
+            <p><strong>Email:</strong> {{ searchedStudent.email }}</p>
+            <p><strong>Prev School:</strong> {{ searchedStudent.prevSchool }}</p>
+            <p><strong>Address:</strong> {{ searchedStudent.address }}</p>
+            <p><strong>Admission Date:</strong> {{ searchedStudent.created_at | date }}</p>
+          </div>
+          <div class="fees-calc-box">
+            <h4>Fees Details - Complete CRUD</h4>
+            @if (!isEditingFees) {
+              <div class="fees-result" style="border-top: none; padding-top: 0;">
+                <p><strong>Monthly Fees:</strong> Rs. {{ monthlyFees }}</p>
+                <p><strong>Paid:</strong> Rs. {{ paidFees }}</p>
+                <p class="pending-text"><strong>Pending:</strong> Rs. {{ pendingFees }}</p>
+              </div>
+              @if (pendingFees === 0 && monthlyFees > 0) { <p class="paid-full">✅ Fees Full Paid Hai</p> }
+              @if (pendingFees > 0) { <p class="pending-warn">⚠️ Rs. {{ pendingFees }} Pending Hai</p> }
+              @if (monthlyFees === 0 && paidFees === 0) { <p class="pending-warn">ℹ️ Abhi Fees Add Nahi Hui - Add Fees dabao</p> }
+              <div class="edit-actions no-print" style="margin-top: 12px;">
+                <button class="btn-save" (click)="editFees()">Add / Edit Fees</button>
+                @if (monthlyFees > 0 || paidFees > 0) { <button class="btn-cancel" (click)="deleteFees()" style="border-color: #ff6b6b; color: #ff6b6b;">Delete Fees</button> }
+              </div>
+            }
+            @if (isEditingFees) {
+              <div class="fees-input-row"><label>Monthly Fees (Rs.)</label><input type="number" min="0" [(ngModel)]="monthlyFees" (ngModelChange)="calculatePending()" (keydown)="blockNegative($event)" placeholder="Jaise 5000" /></div>
+              <div class="fees-input-row"><label>Paid Fees (Rs.)</label><input type="number" min="0" [(ngModel)]="paidFees" (ngModelChange)="calculatePending()" (keydown)="blockNegative($event)" placeholder="Jaise 3000" /></div>
+              <div class="fees-result"><p><strong>Monthly Fees:</strong> Rs. {{ monthlyFees }}</p><p><strong>Paid:</strong> Rs. {{ paidFees }}</p><p class="pending-text"><strong>Pending:</strong> Rs. {{ pendingFees }}</p></div>
+              @if (pendingFees === 0 && monthlyFees > 0) { <p class="paid-full">✅ Fees Full Paid Hai</p> }
+              @if (pendingFees > 0) { <p class="pending-warn">⚠️ Rs. {{ pendingFees }} Pending Hai</p> }
+              <div class="edit-actions no-print" style="margin-top: 12px;"><button class="btn-save" (click)="saveFees()">Save Fees</button><button class="btn-cancel" (click)="cancelFeesEdit()">Cancel</button></div>
+            }
+          </div>
+          <div class="edit-actions no-print" style="margin-top: 14px;"><button class="btn-save btn-print" (click)="printFeesCard()">Print Fees Card</button><button class="btn-cancel" (click)="clearGrSearch()">New Search</button></div>
+        </div>
+      }
+    }
+  </div>
+</section>

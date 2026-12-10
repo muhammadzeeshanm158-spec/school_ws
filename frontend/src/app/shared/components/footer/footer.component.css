@@ -1,0 +1,166 @@
+/* footer.component.css */
+
+/* ============ Footer Base ============ */
+.site-footer {
+  background:
+    linear-gradient(135deg, rgba(29, 74, 128, 0.5) 0%, transparent 40%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 60px),
+    radial-gradient(circle at 80% 20%, rgba(198, 161, 91, 0.12), transparent 45%),
+    linear-gradient(180deg, var(--navy-deep), var(--charcoal) 70%, #0d1118);
+  color: var(--silver);
+  padding: 80px 0 0;
+}
+
+/* ============ Footer Grid ============ */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============ Brand Column ============ */
+.footer-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.footer-brand h4 {
+  color: var(--white);
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  font-size: 0.86rem;
+  color: var(--silver-dim);
+}
+
+/* ============ Link Columns ============ */
+.footer-col h5 {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  color: var(--silver);
+}
+
+.footer-col a:hover {
+  color: var(--gold-light);
+}
+
+/* Disabled links (Student Portal, Fee Voucher) */
+.disabled-link {
+  font-size: 0.88rem;
+  color: var(--silver-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ============ Contact Column ============ */
+.footer-contact li {
+  font-size: 0.88rem;
+  color: var(--silver);
+  margin-bottom: 4px;
+}
+
+/* ============ Social Icons ============ */
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #06142e, #0b2d6b);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  transition: var(--transition);
+}
+
+.social-icon:hover {
+  background: #0b2d6b;
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ============ Newsletter Form ============ */
+.newsletter-form {
+  display: flex;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.newsletter-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 12px 16px;
+  color: var(--white);
+  font-size: 0.85rem;
+}
+
+.newsletter-form input::placeholder {
+  color: var(--silver-dim);
+}
+
+.newsletter-form button {
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-light));
+  border: none;
+  color: var(--navy-deep);
+  width: 44px;
+  font-weight: 700;
+}
+
+.newsletter-success {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  animation: fadein .5s ease;
+}
+
+/* ============ Footer Bottom ============ */
+.footer-bottom {
+  text-align: center;
+  padding: 22px 0;
+  font-size: 0.82rem;
+  color: var(--silver-dim);
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

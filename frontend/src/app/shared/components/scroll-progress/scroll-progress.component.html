@@ -1,0 +1,13 @@
+<!-- scroll-progress.component.html -->
+
+<!--
+  Scroll progress bar
+  - Fixed at top of page
+  - Width = scroll percentage (0-100%)
+  - aria-hidden="true" — purely visual, screen reader ko mat batao
+-->
+<div 
+  class="scroll-progress" 
+  [style.width.%]="progress()" 
+  aria-hidden="true">
+</div>

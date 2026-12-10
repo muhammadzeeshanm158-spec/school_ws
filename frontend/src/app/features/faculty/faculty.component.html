@@ -1,0 +1,67 @@
+<!-- faculty.component.html -->
+
+<section class="faculty-section">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Educators</p>
+      <h2>Faculty</h2>
+      <div class="head-rule"></div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="faculty-filters reveal" role="tablist" aria-label="Filter faculty">
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'all'"
+        (click)="setFilter('all')">
+        All
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'primary'"
+        (click)="setFilter('primary')">
+        Primary
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'secondary'"
+        (click)="setFilter('secondary')">
+        Secondary
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'science'"
+        (click)="setFilter('science')">
+        Science
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'mathematics'"
+        (click)="setFilter('mathematics')">
+        Mathematics
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="activeFilter() === 'languages'"
+        (click)="setFilter('languages')">
+        Languages
+      </button>
+    </div>
+
+    <!-- Faculty Grid -->
+    <div class="faculty-grid">
+      @for (member of filteredFaculty(); track member.name) {
+        <article class="faculty-card show reveal">
+          <div class="faculty-photo">Photo</div>
+          <h3>{{ member.name }}</h3>
+          <span class="faculty-role">{{ member.role }}</span>
+          <span class="faculty-subject">{{ member.subject }}</span>
+          <p>{{ member.bio }}</p>
+        </article>
+      }
+    </div>
+    
+  </div>
+</section>

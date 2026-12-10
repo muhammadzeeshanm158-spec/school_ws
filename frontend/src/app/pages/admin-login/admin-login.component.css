@@ -1,0 +1,193 @@
+.login-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+
+  /* ===== IMAGE + LINEAR GRADIENT - Dono ek saath ===== */
+  background:
+    linear-gradient(
+      135deg,
+      rgba(10, 22, 40, 0.75) 0%,
+      rgba(10, 22, 40, 0.45) 50%,
+      rgba(10, 22, 40, 0.85) 100%
+    ),
+    url('/images/school-building.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ===== FORM KA SOLID COLOR HATA DIYA - AB GLASS JESA ===== */
+.login-card {
+  background: rgba(10, 22, 40, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.login-card .eyebrow {
+  color: #c9a227;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin: 0;
+}
+
+.login-card h2 {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  margin: 8px 0 0 0;
+}
+
+.head-rule {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  margin: 14px 0 24px 0;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  color: #c9a227;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #fff;
+  color: #0a1628;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: #c9a227;
+}
+
+.error-msg {
+  color: #ff6b6b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 15px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37, #b8963e);
+  color: #0a1628;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.hint {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.password-wrap {
+  position: relative;
+  width: 100%;
+}
+.password-wrap input {
+  padding-right: 44px !important;
+}
+.btn-eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #0a1628;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  opacity: 0.7;
+}
+.btn-eye:hover {
+  opacity: 1;
+  color: #c9a227;
+}
+
+/* ================= RESPONSIVE - LOGIN ================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .login-section {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+  .login-card {
+    padding: 32px 24px;
+    max-width: 440px;
+  }
+  .login-card h2 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-section {
+    padding: 12px;
+    padding-top: 40px;
+    align-items: flex-start;
+  }
+  .login-card {
+    padding: 28px 18px;
+    border-radius: 14px;
+    background: rgba(10, 22, 40, 0.55);
+  }
+  .login-card h2 {
+    font-size: 24px;
+  }
+  .login-card .eyebrow {
+    font-size: 11px;
+  }
+  .form-group input {
+    padding: 13px 12px;
+    font-size: 16px;
+  }
+  .btn {
+    padding: 15px;
+    font-size: 16px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+}

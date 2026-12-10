@@ -1,0 +1,60 @@
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="header-inner">
+    
+    <!-- Brand / Logo -->
+    <a routerLink="/" class="brand" aria-label="New Oxford Grammar School — Home">
+      <img src="images/logo.png" alt="New Oxford Grammar School crest" class="brand-logo">
+      <span class="brand-text">
+        <strong>New Oxford</strong>
+        <em>Grammar School</em>
+      </span>
+    </a>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav" [class.open]="menuOpen()" aria-label="Primary">
+      <ul>
+        <li>
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" 
+             (click)="closeMenu()" class="nav-link">Home</a>
+        </li>
+        <li>
+          <a routerLink="/about" routerLinkActive="active" (click)="closeMenu()" class="nav-link">About</a>
+        </li>
+        <li>
+          <a routerLink="/academics" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Academics</a>
+        </li>
+        <li>
+          <a routerLink="/faculty" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Faculty</a>
+        </li>
+        <li>
+          <a routerLink="/admissions" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Admissions</a>
+        </li>
+        <li>
+          <a routerLink="/gallery" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Gallery</a>
+        </li>
+        <li>
+          <a routerLink="/news" routerLinkActive="active" (click)="closeMenu()" class="nav-link">News &amp; Events</a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()" class="nav-link">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+    <a routerLink="/contact" class="btn btn-gold btn-sm">Contact Now</a>
+      <button 
+        class="hamburger" 
+        [class.open]="menuOpen()"
+        (click)="toggleMenu()" 
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    
+  </div>
+</header>
